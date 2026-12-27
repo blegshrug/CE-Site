@@ -62,15 +62,15 @@
           </div>
           <div class="hero-meta reveal">
             <div>
-              <strong class="count" data-count="15">0</strong>
+              <div class="hero-stat-value"><strong class="count" data-count="5">0</strong></div>
               <span>Command categories</span>
             </div>
             <div>
-              <strong class="count" data-count="80">0</strong><strong>+</strong>
+              <div class="hero-stat-value"><strong class="count" data-count="80">0</strong><strong>+</strong></div>
               <span>Economy commands</span>
             </div>
             <div>
-              <strong>24/7</strong>
+              <div class="hero-stat-value"><strong>24/7</strong></div>
               <span>Persistent worlds</span>
             </div>
           </div>
@@ -82,7 +82,7 @@
           <div class="orbit orbit-three"></div>
           <div class="crown-core">
             <div class="core-glow"></div>
-            <img src="./assets/currency/Currency.png" alt="Crown coin">
+            <img src="./icon.png" alt="Crown Economy emblem">
           </div>
           <div class="floating-chip chip-one">
             <span>Vault</span>
@@ -225,35 +225,35 @@
       </div>
       <div class="rank-track reveal">
         <div class="rank-line"><span id="rank-progress"></span></div>
-        <button class="rank-node" type="button" data-rank="0">
+        <button class="rank-node active" type="button" data-rank="0" aria-pressed="true">
           <img src="./assets/ranks/Newcomer.png" alt="Newcomer">
           <span>Newcomer</span>
         </button>
-        <button class="rank-node" type="button" data-rank="1">
+        <button class="rank-node" type="button" data-rank="1" aria-pressed="false">
           <img src="./assets/ranks/Brawler.png" alt="Brawler">
           <span>Brawler</span>
         </button>
-        <button class="rank-node" type="button" data-rank="2">
+        <button class="rank-node" type="button" data-rank="2" aria-pressed="false">
           <img src="./assets/ranks/Challenger.png" alt="Challenger">
           <span>Challenger</span>
         </button>
-        <button class="rank-node" type="button" data-rank="3">
+        <button class="rank-node" type="button" data-rank="3" aria-pressed="false">
           <img src="./assets/ranks/Vanguard.png" alt="Vanguard">
           <span>Vanguard</span>
         </button>
-        <button class="rank-node" type="button" data-rank="4">
+        <button class="rank-node" type="button" data-rank="4" aria-pressed="false">
           <img src="./assets/ranks/Elite.png" alt="Elite">
           <span>Elite</span>
         </button>
-        <button class="rank-node" type="button" data-rank="5">
+        <button class="rank-node" type="button" data-rank="5" aria-pressed="false">
           <img src="./assets/ranks/Legend.png" alt="Legend">
           <span>Legend</span>
         </button>
-        <button class="rank-node" type="button" data-rank="6">
+        <button class="rank-node" type="button" data-rank="6" aria-pressed="false">
           <img src="./assets/ranks/Mythic.png" alt="Mythic">
           <span>Mythic</span>
         </button>
-        <button class="rank-node rank-crown" type="button" data-rank="7">
+        <button class="rank-node rank-crown" type="button" data-rank="7" aria-pressed="false">
           <img src="./assets/ranks/Crown Champion.png" alt="Crown Champion">
           <span>Crown Champion</span>
         </button>
@@ -295,13 +295,17 @@
         <span></span><span></span><span></span>
       </div>
       <div class="cta-copy reveal">
-        <div class="eyebrow">Discord economy bot</div>
-        <h2>Grow your server.</h2>
-        <p>Add Crown Economy and give members progression, battles, properties, clans, trading, and casino games.</p>
+        <div class="eyebrow">Built for your community</div>
+        <h2>Give your server<br><span>a world to build.</span></h2>
+        <p>Bring progression, battles, clans, properties, and friendly competition to your Discord.</p>
+      </div>
+      <div class="cta-action reveal">
+        <img class="cta-emblem" src="./icon.png" alt="" aria-hidden="true">
         <a class="button button-primary button-large magnetic" href="https://discord.com/app" target="_blank" rel="noopener">
           <span>Add to Discord</span>
           <i aria-hidden="true">↗</i>
         </a>
+        <span class="cta-note">Free to add · Made for Discord</span>
       </div>
     </section>
   </main>
