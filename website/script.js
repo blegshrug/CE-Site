@@ -24,6 +24,8 @@ const commands = [
 
 const particleCanvas = document.querySelector('#particle-field');
 const context = particleCanvas?.getContext('2d');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const cursorGlow = document.querySelector('.cursor-glow');
 let particles = [];
 let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
@@ -47,7 +49,7 @@ function resizeParticles() {
 }
 
 function animateParticles() {
-  if (!particleCanvas || !context) return;
+  if (!particleCanvas || !context || reducedMotion.matches || document.hidden) return;
   context.clearRect(0, 0, window.innerWidth, window.innerHeight);
   for (const particle of particles) {
     const dx = particle.x - pointer.x;
@@ -74,12 +76,18 @@ function animateParticles() {
 window.addEventListener('resize', resizeParticles);
 window.addEventListener('pointermove', (event) => {
   pointer = { x: event.clientX, y: event.clientY };
-  const glow = document.querySelector('.cursor-glow');
-  glow.style.left = `${event.clientX}px`;
-  glow.style.top = `${event.clientY}px`;
+  if (!cursorGlow) return;
+  cursorGlow.style.left = `${event.clientX}px`;
+  cursorGlow.style.top = `${event.clientY}px`;
 });
 resizeParticles();
-animateParticles();
+if (!reducedMotion.matches) animateParticles();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !reducedMotion.matches) requestAnimationFrame(animateParticles);
+});
+reducedMotion.addEventListener('change', (event) => {
+  if (!event.matches) requestAnimationFrame(animateParticles);
+});
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -132,66 +140,125 @@ document.querySelectorAll('.count').forEach((counter) => {
 });
 
 const rankProgress = document.querySelector('#rank-progress');
-document.querySelectorAll('.rank-node').forEach((node, index) => {
+const rankNodes = [...document.querySelectorAll('.rank-node')];
+let selectedRank = 0;
+rankNodes.forEach((node, index) => {
   node.addEventListener('pointerenter', () => {
-    rankProgress.style.width = `${(index / 7) * 100}%`;
+    if (rankProgress) rankProgress.style.width = `${(index / (rankNodes.length - 1)) * 100}%`;
+  });
+  node.addEventListener('pointerleave', () => {
+    if (rankProgress) rankProgress.style.width = `${(selectedRank / (rankNodes.length - 1)) * 100}%`;
   });
   node.addEventListener('click', () => {
-    document.querySelectorAll('.rank-node').forEach((item) => item.classList.remove('active'));
+    selectedRank = index;
+    rankNodes.forEach((item) => {
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed', 'false');
+    });
     node.classList.add('active');
-    rankProgress.style.width = `${(index / 7) * 100}%`;
+    node.setAttribute('aria-pressed', 'true');
+    if (rankProgress) rankProgress.style.width = `${(index / (rankNodes.length - 1)) * 100}%`;
   });
 });
 
 const commandList = document.querySelector('#command-list');
 const commandSearch = document.querySelector('#command-search');
+const commandCount = document.querySelector('#command-count');
+const commandStatus = document.querySelector('#command-status');
+const commandClear = document.querySelector('#command-clear');
 let activeCategory = 'all';
 
 function renderCommands() {
+  if (!commandList || !commandSearch) return;
   const query = commandSearch.value.trim().toLowerCase();
   const filtered = commands.filter((command) => {
     const categoryMatches = activeCategory === 'all' || command.category === activeCategory;
     const queryMatches = !query || command.name.includes(query) || command.description.toLowerCase().includes(query);
     return categoryMatches && queryMatches;
   });
+  if (commandCount) {
+    commandCount.textContent = `Showing ${filtered.length} of ${commands.length} commands`;
+  }
+  if (commandClear) commandClear.hidden = !query;
+  if (commandStatus) commandStatus.textContent = '';
   if (!filtered.length) {
-    commandList.innerHTML = '<div class="command-empty">No commands found.</div>';
+    commandList.classList.add('is-empty');
+    commandList.innerHTML = '<p class="command-empty">No commands match that search. Try another term or category.</p>';
     return;
   }
+  commandList.classList.remove('is-empty');
   commandList.innerHTML = filtered.map((command) => `
-    <button class="command-item" type="button" data-command="${command.name}">
+    <button class="command-item" type="button" data-command="${command.name}" aria-label="Copy ${command.name} command">
       <code>${command.name}</code>
-      <span>${command.description}</span>
+      <span class="command-description">${command.description}</span>
+      <span class="command-copy-cue" aria-hidden="true">Copy</span>
     </button>
   `).join('');
-  commandList.querySelectorAll('.command-item').forEach((item) => {
-    item.addEventListener('click', async () => {
-      await navigator.clipboard?.writeText(item.dataset.command);
-      const code = item.querySelector('code');
-      const original = code.textContent;
-      code.textContent = 'COPIED';
-      setTimeout(() => { code.textContent = original; }, 900);
-    });
-  });
 }
+
+commandList?.addEventListener('click', async (event) => {
+  const item = event.target.closest('.command-item');
+  if (!item) return;
+  const command = item.dataset.command;
+  if (!navigator.clipboard?.writeText) {
+    if (commandStatus) commandStatus.textContent = `Clipboard access is unavailable. Copy ${command} manually.`;
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(command);
+  } catch (error) {
+    console.error(`Could not copy ${command} to the clipboard.`, error);
+    if (commandStatus) commandStatus.textContent = `Could not copy ${command}. Please copy it manually.`;
+    return;
+  }
+  const cue = item.querySelector('.command-copy-cue');
+  item.classList.add('is-copied');
+  item.setAttribute('aria-label', `Copied ${command} to clipboard`);
+  if (cue) cue.textContent = 'Copied';
+  if (commandStatus) commandStatus.textContent = `Copied ${command} to your clipboard.`;
+  setTimeout(() => {
+    item.classList.remove('is-copied');
+    item.setAttribute('aria-label', `Copy ${command} command`);
+    if (cue) cue.textContent = 'Copy';
+  }, 1200);
+});
 
 document.querySelectorAll('.category-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
-    document.querySelectorAll('.category-tab').forEach((item) => item.classList.remove('active'));
+    document.querySelectorAll('.category-tab').forEach((item) => {
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed', 'false');
+    });
     tab.classList.add('active');
+    tab.setAttribute('aria-pressed', 'true');
     activeCategory = tab.dataset.category;
     renderCommands();
   });
 });
-commandSearch.addEventListener('input', renderCommands);
+commandSearch?.addEventListener('input', renderCommands);
+commandClear?.addEventListener('click', () => {
+  if (!commandSearch) return;
+  commandSearch.value = '';
+  renderCommands();
+  commandSearch.focus();
+});
 renderCommands();
 
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 if (navToggle && navLinks) {
+  const setNavOpen = (open) => {
+    navToggle.setAttribute('aria-expanded', String(open));
+    navLinks.classList.toggle('open', open);
+  };
   navToggle.addEventListener('click', () => {
     const open = navToggle.getAttribute('aria-expanded') === 'true';
-    navToggle.setAttribute('aria-expanded', String(!open));
-    navLinks.classList.toggle('open', !open);
+    setNavOpen(!open);
+  });
+  navLinks.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setNavOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setNavOpen(false);
   });
 }
