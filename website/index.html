@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="Crown Economy is a complete multiplayer Discord economy, trading, battle, casino, clan, and property system.">
+  <title>Crown Economy — Discord Economy Bot</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Crown Economy home">
+        <span class="brand-mark">
+          <img src="./icon.png" alt="Crown Economy" onerror="this.src='./assets/currency/Currency.png'">
+        </span>
+        <span>CROWN</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#battles">Battles</a>
+        <a href="#clans">Clans</a>
+        <a href="#commands">Commands</a>
+      </div>
+      <a class="nav-cta" href="#invite">
+        <span>Add to Discord</span>
+        <b aria-hidden="true">↗</b>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal"><span class="live-dot"></span> Discord economy system</div>
+          <h1 class="hero-title reveal">
+            <span>BUILD.</span>
+            <span>BATTLE.</span>
+            <span class="gold">RULE.</span>
+          </h1>
+          <p class="hero-lede reveal">
+            Earn coins, build assets, compete in battles, trade with players, and grow a clan in your Discord server.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="button button-primary magnetic" href="#invite">
+              <span>Add to Discord</span>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <button class="button button-ghost magnetic" type="button" data-scroll="commands">
+              <span>Explore commands</span>
+              <i aria-hidden="true">⌘</i>
+            </button>
+          </div>
+          <div class="hero-meta reveal">
+            <div>
+              <strong class="count" data-count="15">0</strong>
+              <span>Command categories</span>
+            </div>
+            <div>
+              <strong class="count" data-count="80">0</strong><strong>+</strong>
+              <span>Economy commands</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Persistent worlds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-tilt>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="crown-core">
+            <div class="core-glow"></div>
+            <img src="./assets/currency/Currency.png" alt="Crown coin">
+          </div>
+          <div class="floating-chip chip-one">
+            <span>Vault</span>
+            <strong>+24,800</strong>
+          </div>
+          <div class="floating-chip chip-two">
+            <span>Battle streak</span>
+            <strong>12 wins</strong>
+          </div>
+          <div class="floating-chip chip-three">
+            <span>Clan rank</span>
+            <strong>#01</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-label="Featured systems">
+        <div class="ticker-track">
+          <span>Global Economy</span><b>✦</b>
+          <span>Clans</span><b>✦</b>
+          <span>Trading</span><b>✦</b>
+          <span>Ranked Battles</span><b>✦</b>
+          <span>Casino</span><b>✦</b>
+          <span>Properties</span><b>✦</b>
+          <span>Global Economy</span><b>✦</b>
+          <span>Clans</span><b>✦</b>
+          <span>Trading</span><b>✦</b>
+          <span>Ranked Battles</span><b>✦</b>
+          <span>Casino</span><b>✦</b>
+          <span>Properties</span><b>✦</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features">
+      <div class="section-heading reveal">
+        <div>
+          <div class="eyebrow">Features</div>
+          <h2>Build a server economy.<br><span>Give players more to do.</span></h2>
+        </div>
+        <p>One global progression system across every server, every battle, and every trade.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card economy-card tilt-card reveal" data-tilt>
+          <div class="card-top">
+            <span class="card-number">01</span>
+            <span class="card-tag">Economy</span>
+          </div>
+          <div class="vault-visual">
+            <div class="coin-stack">
+              <img src="./assets/currency/Currency.png" alt="">
+              <img src="./assets/currency/Currency.png" alt="">
+              <img src="./assets/currency/Currency.png" alt="">
+            </div>
+            <div class="vault-ring"></div>
+          </div>
+          <div class="card-copy">
+            <h3>Grow your fortune</h3>
+            <p>Work, crime, heists, property income, daily streaks, jobs, and timed events.</p>
+          </div>
+        </article>
+
+        <article class="bento-card battle-card tilt-card reveal" id="battles" data-tilt>
+          <div class="card-top">
+            <span class="card-number">02</span>
+            <span class="card-tag">Combat</span>
+          </div>
+          <div class="battle-visual">
+            <div class="fighter fighter-a">
+              <img src="./assets/ranks/Crown Champion.png" alt="">
+            </div>
+            <span class="versus">VS</span>
+            <div class="fighter fighter-b">
+              <img src="./assets/ranks/Mythic.png" alt="">
+            </div>
+          </div>
+          <div class="combat-actions">
+            <span>Attack</span><span>Defend</span><span>Counter</span><span>Charged</span>
+          </div>
+          <div class="card-copy">
+            <h3>Win the arena</h3>
+            <p>Choose simultaneous actions, trigger arena events, build streaks, and climb the ranks.</p>
+          </div>
+        </article>
+
+        <article class="bento-card clan-card tilt-card reveal" id="clans" data-tilt>
+          <div class="card-top">
+            <span class="card-number">03</span>
+            <span class="card-tag">Social</span>
+          </div>
+          <div class="clan-orb">
+            <span>C</span>
+            <i class="orb-member member-a"></i>
+            <i class="orb-member member-b"></i>
+            <i class="orb-member member-c"></i>
+            <i class="orb-member member-d"></i>
+          </div>
+          <div class="card-copy">
+            <h3>Lead your clan</h3>
+            <p>Create crews, share bank wealth, complete daily quests, and dominate the clan rankings.</p>
+          </div>
+        </article>
+
+        <article class="bento-card casino-card tilt-card reveal" data-tilt>
+          <div class="card-top">
+            <span class="card-number">04</span>
+            <span class="card-tag">Casino</span>
+          </div>
+          <div class="card-suits" aria-hidden="true">
+            <span>♠</span><span>♥</span><span>♦</span><span>♣</span>
+          </div>
+          <div class="card-copy">
+            <h3>Risk the impossible</h3>
+            <p>Roulette, blackjack, crash, dice, and coinflip games built for dramatic moments.</p>
+          </div>
+        </article>
+
+        <article class="bento-card property-card tilt-card reveal" data-tilt>
+          <div class="card-top">
+            <span class="card-number">05</span>
+            <span class="card-tag">Property</span>
+          </div>
+          <div class="property-showcase">
+            <img src="./assets/properties/starter-home.png" alt="Starter home">
+            <img src="./assets/properties/cyber-penthouse.png" alt="Cyber penthouse">
+          </div>
+          <div class="card-copy">
+            <h3>Own the skyline</h3>
+            <p>Build a property portfolio that creates passive hourly income for up to 24 hours.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="rank-section section">
+      <div class="rank-heading reveal">
+        <div class="eyebrow">The ladder</div>
+        <h2>Climb the <span>battle ranks.</span></h2>
+      </div>
+      <div class="rank-track reveal">
+        <div class="rank-line"><span id="rank-progress"></span></div>
+        <button class="rank-node" type="button" data-rank="0">
+          <img src="./assets/ranks/Newcomer.png" alt="Newcomer">
+          <span>Newcomer</span>
+        </button>
+        <button class="rank-node" type="button" data-rank="1">
+          <img src="./assets/ranks/Brawler.png" alt="Brawler">
+          <span>Brawler</span>
+        </button>
+        <button class="rank-node" type="button" data-rank="2">
+          <img src="./assets/ranks/Challenger.png" alt="Challenger">
+          <span>Challenger</span>
+        </button>
+        <button class="rank-node" type="button" data-rank="3">
+          <img src="./assets/ranks/Vanguard.png" alt="Vanguard">
+          <span>Vanguard</span>
+        </button>
+        <button class="rank-node" type="button" data-rank="4">
+          <img src="./assets/ranks/Elite.png" alt="Elite">
+          <span>Elite</span>
+        </button>
+        <button class="rank-node" type="button" data-rank="5">
+          <img src="./assets/ranks/Legend.png" alt="Legend">
+          <span>Legend</span>
+        </button>
+        <button class="rank-node" type="button" data-rank="6">
+          <img src="./assets/ranks/Mythic.png" alt="Mythic">
+          <span>Mythic</span>
+        </button>
+        <button class="rank-node rank-crown" type="button" data-rank="7">
+          <img src="./assets/ranks/Crown Champion.png" alt="Crown Champion">
+          <span>Crown Champion</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="commands-section section" id="commands">
+      <div class="section-heading reveal">
+        <div>
+          <div class="eyebrow">Command console</div>
+          <h2>One prefix.<br><span>Multiple systems.</span></h2>
+        </div>
+        <div class="command-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="command-search" type="search" placeholder="Search commands..." autocomplete="off">
+        </div>
+      </div>
+      <div class="command-layout reveal">
+        <div class="category-tabs" role="tablist" aria-label="Command categories">
+          <button class="category-tab active" type="button" data-category="all">All</button>
+          <button class="category-tab" type="button" data-category="economy">Economy</button>
+          <button class="category-tab" type="button" data-category="market">Market</button>
+          <button class="category-tab" type="button" data-category="combat">Combat</button>
+          <button class="category-tab" type="button" data-category="clans">Clans</button>
+          <button class="category-tab" type="button" data-category="casino">Casino</button>
+        </div>
+        <div class="command-list" id="command-list"></div>
+      </div>
+    </section>
+
+    <section class="cta section" id="invite">
+      <div class="cta-rings" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="cta-copy reveal">
+        <div class="eyebrow">Discord economy bot</div>
+        <h2>Grow your server.</h2>
+        <p>Add Crown Economy and give members progression, battles, properties, clans, trading, and casino games.</p>
+        <a class="button button-primary button-large magnetic" href="https://discord.com/app" target="_blank" rel="noopener">
+          <span>Add to Discord</span>
+          <i aria-hidden="true">↗</i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top">
+      <span class="brand-mark">
+        <img src="./icon.png" alt="Crown Economy" onerror="this.src='./assets/currency/Currency.png'">
+      </span>
+      <span>CROWN</span>
+    </a>
+    <p>Crown Economy for Discord.</p>
+    <div class="footer-links">
+      <a href="#commands">Commands</a>
+      <a href="#features">Features</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
